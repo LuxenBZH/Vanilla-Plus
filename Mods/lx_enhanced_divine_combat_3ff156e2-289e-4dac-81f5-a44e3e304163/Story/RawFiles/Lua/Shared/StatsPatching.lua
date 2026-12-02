@@ -308,3 +308,24 @@ Ext.Events.StatsLoaded:Subscribe(function(e)
 	skillSet.Skills = skills
 	Ext.Stats.SkillSet.Update(skillSet)
 end)
+
+local _DefenseAbilities = {
+	"Leadership",
+	"PainReflection",
+	"Perseverance"
+}
+
+--- Divide by 2 all Defence abilities values to fit their new softcap at 5
+Ext.Events.StatsLoaded:Subscribe(function(e)
+	for statType,index in pairs(Ext.Stats.GetStatsManager().ModifierLists.NameToIndex) do
+		if statType ~= "Object" then
+			local stats = Ext.Stats.GetStats(statType)
+			for i,j in pairs(stats) do
+				local entry = Ext.Stats.Get(j)
+				for k,ability in pairs(_DefenseAbilities) do
+					entry[ability] = math.ceil(entry[ability]/2)
+				end
+			end
+		end
+	end
+end)
