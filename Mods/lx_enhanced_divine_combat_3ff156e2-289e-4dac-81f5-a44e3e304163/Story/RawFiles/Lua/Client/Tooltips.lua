@@ -359,6 +359,17 @@ local function SpellConduitTooltip(character, skill, tooltip)
     end
 end
 
+--- @param character EsvCharacter
+--- @param item EsvItem
+--- @param tooltip TooltipData
+local function IdolOfRebirthHardcore(item, tooltip)
+    _P(item.RootTemplate.Id)
+    if Ext.Utils.GetDifficulty() > 2 and item.RootTemplate.Id == "6b70e6e1-855e-4295-b79b-d87ebd6bd4af" then
+        local description = tooltip:GetElement("ItemDescription")
+        description.Label = description.Label.."<br><font color=#ff0000>The idol will be destroyed upon use on Tactician and Honour difficulties!</font>" --TODO: translation key
+    end
+end
+
 ---comment
 ---@param e LuaEmptyEvent
 local function DGM_Tooltips_Init(e)
@@ -373,6 +384,7 @@ local function DGM_Tooltips_Init(e)
     Game.Tooltip.RegisterListener("Skill", "Shout_Adrenaline", AdrenalineTooltip)
     Game.Tooltip.RegisterListener("Skill", nil, ComputeTooltipHealings)
     Game.Tooltip.RegisterListener("Skill", "Projectile_LX_SpellConduit", SpellConduitTooltip)
+    Game.Tooltip.RegisterListener("Item", nil, IdolOfRebirthHardcore)
 end
 
 Ext.Events.SessionLoaded:Subscribe(DGM_Tooltips_Init)

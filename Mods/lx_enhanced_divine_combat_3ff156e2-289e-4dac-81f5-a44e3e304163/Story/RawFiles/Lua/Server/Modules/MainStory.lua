@@ -40,11 +40,17 @@ local _EliteEnemies = {
 }
 
 Ext.Osiris.RegisterListener("ObjectEnteredCombat", 2, "after", function(object, _)
-    local difficulty = Ext.Utils.GetDifficulty()
-    if difficulty > 2 then
+    if Ext.Utils.GetDifficulty() > 2 then
         if _EliteEnemies[GetUUID(object)] then
             ApplyStatus(object, "LX_MOMENTUM", -1, 1, object)
             ApplyStatus(object, "LX_LINGERING", -1, 1, object)
         end
+    end
+end)
+
+Ext.Osiris.RegisterListener("ItemTemplateAddedToCharacter", 3, "after", function(template, item, character)
+    if Ext.Utils.GetDifficulty() > 2 and template == "Quest_Resurrection_Idol_Inert_79a029d2-57fd-4330-b41f-5deebdfe6e05" then
+        ItemDestroy(item)
+        CharacterStatusText(character, "<font color=#ff0000>The idol crumbled in pieces!</font>") --TODO: translated key
     end
 end)
