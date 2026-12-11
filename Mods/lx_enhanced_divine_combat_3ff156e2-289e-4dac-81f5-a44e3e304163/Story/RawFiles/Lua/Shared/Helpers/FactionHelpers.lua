@@ -15,11 +15,12 @@ if Ext.IsServer() then
     ---@param source EsvCharacter|GUID
     ---@param target EsvCharacter|GUID
     Helpers.Alignment.IsEnemy = function(source, target)
-        if Helpers.IsCharacter(source) then
+        if Helpers.IsCharacter(source) and Helpers.IsCharacter(target) then
             source = source.MyGuid
-        end
-        if Helpers.IsCharacter(target) then
             target = target.MyGuid
+        else
+            _VWarning("One of those two aren't items or do not exists:", "FactionHelpers", source, target)
+            return false
         end
         local manager = Ext.ServerEntity.GetAlignmentManager()
         local sourceFaction = Helpers.Alignment.Factions[GetFaction(source)]
