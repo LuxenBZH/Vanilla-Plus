@@ -19,6 +19,7 @@ _OrderedScriptsLoad = {
 	"Server/Stats/Talents",
 	"Server/Stats/CustomSkillPropertiesServer",
 	"Server/Modules/Modules",
+	"Server/Modules/MainStory",
 	"Server/Systems/Mechanics/Consumables",
 	"Server/Systems/Mechanics/CQBEffect",
 	"Server/Stats/CustomStatFields",
